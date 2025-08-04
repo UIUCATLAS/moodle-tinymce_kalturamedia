@@ -17,10 +17,9 @@
 /**
  * Kaltura media LTI launch page.
  *
- * @package    tinymce_kalturamedia
- * @author     Remote-Learner.net Inc
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @copyright  (C) 2014 Remote Learner.net Inc http://www.remote-learner.net
+ * @module      tiny_kalturamedia
+ * @copyright   2023 Roi Levi <roi.levi@kaltura.com>
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require_once(dirname(dirname(dirname(dirname(dirname(dirname(__FILE__)))))).'/config.php');
@@ -70,7 +69,7 @@ $launch['height'] = $height;
 $launch['custom_publishdata'] = '';
 
 if (local_kaltura_validate_browseembed_required_params($launch)) {
-    $content = local_kaltura_request_lti_launch($launch, $withblocks);
+    $content = local_kaltura_request_lti_launch($launch, $withblocks, 'tiny');
     echo $content;
 } else {
     echo get_string('invalid_launch_parameters', 'mod_kalvidres');
